@@ -1,0 +1,406 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ffeef8 0%, #f8d7da 50%, #fce4ec 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+}
+
+/* Flores flotantes de fondo */
+.floating-petals {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.petal {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ff69b4;
+    border-radius: 50% 0;
+    animation: fall 8s infinite linear;
+    opacity: 0.7;
+}
+
+.petal:nth-child(2n) { background: #ff1493; animation-delay: -2s; }
+.petal:nth-child(3n) { background: #ff6b9d; animation-delay: -4s; }
+.petal:nth-child(4n) { background: #ffc0cb; animation-delay: -6s; }
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    width: 400px;
+    height: 300px;
+    cursor: pointer;
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.container:hover {
+    transform: scale(1.05) translateY(-3px);
+}
+
+.container:hover .envelope {
+    box-shadow: 
+        0 20px 45px rgba(255, 143, 163, 0.4),
+        0 8px 25px rgba(255, 143, 163, 0.3);
+}
+
+/* Sobre - Estilo plano como la imagen */
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #ff8fa3;
+    border-radius: 0;
+    box-shadow: 
+        0 15px 35px rgba(255, 143, 163, 0.3),
+        0 5px 15px rgba(255, 143, 163, 0.2);
+    transition: all 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: visible;
+}
+
+.envelope.opened {
+    transform: scale(0.8) rotateY(15deg);
+    opacity: 0;
+}
+
+/* Cuerpo del sobre */
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: #ff8fa3;
+    z-index: 1;
+}
+
+/* Solapa del sobre - Estilo triangular plano */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #e85a75;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: 50% 0%;
+    transition: all 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 3;
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(-180deg) translateY(10px);
+}
+
+/* Líneas de pliegue */
+.envelope::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 50%;
+    height: 1px;
+    background: rgba(232, 90, 117, 0.3);
+    z-index: 4;
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 50%;
+    height: 1px;
+    background: rgba(232, 90, 117, 0.3);
+    z-index: 4;
+}
+
+/* Corazón en el sobre - Estilo plano */
+.heart {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    width: 35px;
+    height: 35px;
+    transform: translateX(-50%);
+    z-index: 5;
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 20%, 40%, 60%, 80%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    10%, 30% {
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    position: absolute;
+    left: 17.5px;
+    top: 0;
+    width: 17.5px;
+    height: 28px;
+    background: #e85a75;
+    border-radius: 17.5px 17.5px 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+/* Carta - Sombras con colores de Stitch */
+.letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(450px, 90vw);
+    height: min(650px, 85vh);
+    background: linear-gradient(135deg, #fff 0%, #f8fcff 100%);
+    border: none;
+    border-radius: 20px;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: all 1.8s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 25px 60px rgba(30, 144, 255, 0.3);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.letter.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* Media queries para diferentes dispositivos */
+@media (max-width: 768px) {
+    .letter {
+        width: 95vw;
+        height: 90vh;
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter {
+        width: 98vw;
+        height: 95vh;
+        border-radius: 12px;
+    }
+}
+
+/* Header con flores - Colores de Stitch */
+.letter-header {
+    position: relative;
+    height: min(140px, 20vh);
+    background: linear-gradient(135deg, #1E90FF 0%, #4169E1 50%, #0080FF 100%);
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.header-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    z-index: 2;
+}
+
+.header-flowers {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.flower {
+    position: absolute;
+    width: clamp(20px, 3vw, 30px);
+    height: clamp(20px, 3vw, 30px);
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.flower1 { background: #87CEEB; top: 15%; left: 10%; animation: bloom 2s ease-in-out infinite alternate; }
+.flower2 { background: #ADD8E6; top: 20%; right: 15%; animation: bloom 2s ease-in-out infinite alternate 0.5s; }
+.flower3 { background: #87CEEB; bottom: 15%; left: 8%; animation: bloom 2s ease-in-out infinite alternate 1s; }
+.flower4 { background: #ADD8E6; bottom: 20%; right: 12%; animation: bloom 2s ease-in-out infinite alternate 1.5s; }
+.flower5 { background: #87CEEB; top: 50%; left: 5%; animation: bloom 2s ease-in-out infinite alternate 0.3s; }
+.flower6 { background: #ADD8E6; top: 50%; right: 5%; animation: bloom 2s ease-in-out infinite alternate 0.8s; }
+
+@keyframes bloom {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Contenido de la carta - Colores de Stitch */
+.letter-content {
+    padding: clamp(15px, 4vw, 25px);
+    height: calc(100% - min(140px, 20vh) - min(140px, 20vh));
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    overflow-y: auto;
+}
+
+.message {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    color: #1E90FF;
+    line-height: 1.6;
+    width: 100%;
+    animation: fadeIn 2s ease-in-out 1.5s both;
+}
+
+.message strong {
+    color: #0066CC;
+    font-weight: 700;
+}
+
+.message em {
+    color: #4169E1;
+    font-style: italic;
+    font-weight: 600;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar personalizada - Colores de Stitch */
+.letter-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter-content::-webkit-scrollbar-track {
+    background: rgba(30, 144, 255, 0.1);
+    border-radius: 3px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+    background: rgba(30, 144, 255, 0.3);
+    border-radius: 3px;
+}
+
+/* Footer con flores - Colores de Stitch */
+.letter-footer {
+    position: relative;
+    height: min(140px, 20vh);
+    background: linear-gradient(135deg, #1E90FF 0%, #4169E1 50%, #0080FF 100%);
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.footer-flowers {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.rose {
+    position: absolute;
+    width: clamp(25px, 4vw, 35px);
+    height: clamp(25px, 4vw, 35px);
+    border-radius: 50% 0;
+    transform: rotate(45deg);
+}
+
+.rose1 { background: #4169E1; top: 15%; left: 8%; animation: sway 3s ease-in-out infinite; }
+.rose2 { background: #87CEEB; top: 15%; right: 8%; animation: sway 3s ease-in-out infinite 0.5s; }
+.rose3 { background: #ADD8E6; bottom: 15%; left: 12%; animation: sway 3s ease-in-out infinite 1s; }
+.rose4 { background: #87CEEB; bottom: 15%; right: 12%; animation: sway 3s ease-in-out infinite 1.5s; }
+.rose5 { background: #4169E1; top: 50%; left: 50%; animation: sway 3s ease-in-out infinite 0.8s; transform: translate(-50%, -50%) rotate(45deg); }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(55deg) scale(1.1); }
+}
+
+.footer-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    z-index: 2;
+}
+
+/* Botón de cerrar - Colores de Stitch */
+.close-btn {
+    position: absolute;
+    top: clamp(10px, 2vw, 15px);
+    right: clamp(10px, 2vw, 15px);
+    width: clamp(25px, 5vw, 35px);
+    height: clamp(25px, 5vw, 35px);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(14px, 3vw, 20px);
+    color: #1E90FF;
+    transition: all 0.3s ease;
+    z-index: 11;
+}
+
+.close-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+/* Instrucciones */
+.instructions {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d63384;
+    font-size: 1.2em;
+    text-align: center;
+    opacity: 0.8;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+}
+
+.instructions.hidden {
+    opacity: 0;
+    pointer-events: none;
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Romántica para Genesis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="floating-petals">
+        <div class="petal" style="left: 10%;"></div>
+        <div class="petal" style="left: 20%;"></div>
+        <div class="petal" style="left: 30%;"></div>
+        <div class="petal" style="left: 40%;"></div>
+        <div class="petal" style="left: 50%;"></div>
+        <div class="petal" style="left: 60%;"></div>
+        <div class="petal" style="left: 70%;"></div>
+        <div class="petal" style="left: 80%;"></div>
+        <div class="petal" style="left: 90%;"></div>
+    </div>
+    
+    <div class="container" onclick="openLetter()">
+        <div class="envelope" id="envelope">
+            <div class="envelope-body"></div>
+            <div class="envelope-flap"></div>
+            <div class="heart"></div>
+        </div>
+        
+        <div class="instructions">
+            Haz click en el sobre para abrir tu carta 💕
+        </div>
+    </div>
+    
+    <div class="letter" id="letter">
+        <button class="close-btn" onclick="closeLetter()">×</button>
+        
+        <div class="letter-header">
+            <div class="header-flowers">
+                <div class="flower flower1"></div>
+                <div class="flower flower2"></div>
+                <div class="flower flower3"></div>
+                <div class="flower flower4"></div>
+                <div class="flower flower5"></div>
+                <div class="flower flower6"></div>
+            </div>
+            <h1 class="header-title">Para Ti</h1>
+        </div>
+        
+        <div class="letter-content">
+            <div class="message">
+                <strong>Mi amor Genesis,</strong><br><br>
+                Hoy celebramos nuestro aniversario, y no puedo evitar sentirme el hombre más afortunado del mundo. Desde que llegaste a mi vida, supe que eras <em>única</em>, como una canción que se siente escrita solo para mí.<br><br>
+                
+                Eres <em>valiente</em>, hermosa, inteligente, y siempre sabes hacia dónde ir, como si llevaras una <em>brújula</em> en el corazón. A veces te miro y siento que estoy viviendo una <em>película</em>, una historia donde tú eres la protagonista más increíble que el destino pudo regalarme.<br><br>
+                
+                Tu amor me da fuerza, me calma, me llena. Cuando no estás cerca, simplemente <em>me haces falta</em>. Pero incluso <em>a la distancia</em>, sigues siendo mi pensamiento constante, mi motivo, mi todo.<br><br>
+                
+                A tu lado aprendí lo que significa <em>ser parte</em> de algo real, algo que crece y se cuida cada día. Si alguna vez me sentí <em>náufrago</em> en la vida, tú fuiste ese faro que me guió de vuelta a casa.<br><br>
+                
+                Eres <em>el chico</em> de mis sueños en su versión más poderosa y luminosa. Contigo, todo tiene sentido. Contigo <em>respiro</em> mejor.<br><br>
+                
+                Gracias por existir, por elegirme, por seguir escribiendo esta historia conmigo. Te amo con cada parte de mí. Feliz aniversario, mi reina.<br><br>
+                
+                Con todo mi amor,<br>
+                <strong>HEMG</strong>
+            </div>
+        </div>
+        
+        <div class="letter-footer">
+            <div class="footer-flowers">
+                <div class="rose rose1"></div>
+                <div class="rose rose2"></div>
+                <div class="rose rose3"></div>
+                <div class="rose rose4"></div>
+                <div class="rose rose5"></div>
+            </div>
+            <p class="footer-text">Siempre Tuyo</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
